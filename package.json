@@ -1,14 +1,24 @@
 {
   "name": "weft",
+  "version": "0.0.1",
   "private": true,
   "license": "MIT",
   "packageManager": "pnpm@10.20.0",
   "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "typecheck": "wxt prepare && svelte-check --tsconfig ./tsconfig.json",
     "check": "biome check .",
     "format": "biome format --write .",
     "labels:sync": "uv run --locked scripts/sync_labels.py"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11"
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^26.6.12",
+    "@wxt-dev/module-svelte": "^2.0.5",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "^5.9.3",
+    "wxt": "^0.21.5"
   }
 }
