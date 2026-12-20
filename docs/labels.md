@@ -1,51 +1,87 @@
+---
+description: Choose labels for Weft issues and pull requests and sync the GitHub label catalog.
+---
+
 # GitHub labels
 
-Use one issue for a shared problem across browsers. Split it when each browser
-needs a different fix or release schedule.
-
-| Group   | Labels                                                                                                  | How to choose                                                                                                                    |
-| ------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Kind    | `bug`, `enhancement`, `maintenance`, `question`                                                         | Pick the main reason for the issue.                                                                                              |
-| Browser | `browser: chrome`, `browser: edge`, `browser: firefox`, `browser: safari`                               | Add each confirmed browser. Leave blank for browser-independent work or while investigating.                                     |
-| Area    | `documentation`, `internal`, `ui`, `content scripts`, `background`, `storage`, `permissions`, `release` | Pick the parts that need changes. Use `internal` for developer tooling and CI.                                                   |
-| Triage  | `regression`, `needs info`, `blocked`                                                                   | Record the last working version, missing information, or blocking dependency in the issue. Remove temporary flags when resolved. |
-
-## Examples
-
-| Issue                                                        | Labels                                                                |
-| ------------------------------------------------------------ | --------------------------------------------------------------------- |
-| Popup forgets settings in Firefox and Safari after an update | `bug`, `regression`, `storage`, `browser: firefox`, `browser: safari` |
-| Chrome setup guide points to the wrong build folder          | `bug`, `documentation`, `browser: chrome`                             |
-| Update Biome in CI                                           | `maintenance`, `internal`                                             |
-| Add keyboard navigation to the options page                  | `enhancement`, `ui`                                                   |
+Keep a shared problem in one issue. For example, if the popup forgets settings
+in Firefox and Safari after an update, use `bug`, `regression`, `storage`,
+`browser: firefox`, and `browser: safari`. Split the issue if the fixes or
+release schedules differ.
 
 ## Template labels
 
-GitHub applies the labels listed in each issue form in `.github/ISSUE_TEMPLATE/`.
-Bug reports get `bug`, feature requests get `enhancement`, documentation reports
-get `documentation`, questions get `question`, and internal work gets both
-`maintenance` and `internal`.
+The **Apply template labels** workflow runs once when you open an issue or
+pull request. If you change a selection later, update the labels in the GitHub
+sidebar.
 
-When opening a pull request, select the change type and affected browsers in
-the pull request template (`.github/pull_request_template.md`). The workflow
-in `.github/workflows/template-labels.yml` labels new pull requests and bug
-reports based on those selections. It runs once at creation.
-Adjust labels in the GitHub sidebar after that.
+=== "Issues"
 
-Sync the catalog before accepting submissions so GitHub can find every label.
+    GitHub applies the labels in `.github/ISSUE_TEMPLATE/`. For a bug report,
+    the workflow also labels each browser you select under **Affected browsers**.
+
+    | Issue form | Labels |
+    | --- | --- |
+    | Report a bug | `bug` |
+    | Suggest a feature | `enhancement` |
+    | Improve the documentation | `documentation` |
+    | Plan internal work | `maintenance`, `internal` |
+    | Ask a question | `question` |
+
+=== "Pull requests"
+
+    Check the relevant boxes in `.github/pull_request_template.md` before
+    submitting. Select a browser only for a browser-specific change.
+
+    | Change type | Label |
+    | --- | --- |
+    | Bug fix | `bug` |
+    | Feature or improvement | `enhancement` |
+    | Documentation | `documentation` |
+    | Maintenance | `maintenance` |
+    | Internal tooling | `internal` |
+
+    A PR can have several labels. The [release notes](releases.md#after-each-merge)
+    use the first match in the changelog's priority order.
+
+## Triage an issue
+
+**Browser**
+
+:   Apply `browser: chrome`, `browser: edge`, `browser: firefox`, or
+    `browser: safari` for each confirmed browser. Leave these off when the
+    issue is browser-independent or you haven't reproduced it yet.
+
+**Area**
+
+:   Choose the parts that need work. Use `ui`, `content scripts`, `background`,
+    `storage`, or `permissions` for the extension, `documentation` for the
+    guides, `release` for publishing, and `internal` for tooling or CI.
+
+**Triage status**
+
+:   For a `regression`, record the last working version. For `needs info` or
+    `blocked`, say what is missing and remove the label once you have it.
 
 ## Sync the catalog
 
-Edit `.github/labels.json` to change label names, colors, or
-descriptions. From the worktree, use an authenticated GitHub CLI account with
-permission to manage labels. Replace `OWNER/REPO` with the target repository.
+Run the sync before accepting submissions so GitHub can find every label.
+Edit `.github/labels.json` in your worktree. Replace `OWNER/REPO` with the
+target repository and use a GitHub CLI account that can manage its labels.
 
-```sh
+```sh title="Preview label names and colors locally"
 uv run --locked scripts/sync_labels.py OWNER/REPO --dry-run
+```
+
+```sh title="Create or update labels on GitHub"
 uv run --locked scripts/sync_labels.py OWNER/REPO
 ```
 
-The command creates missing labels and updates the color and description of
-matching labels. Other labels and issue assignments stay intact. You can rerun
-it after an interrupted sync. Rename existing labels in GitHub before changing
-their names in the catalog to preserve assignments.
+The sync updates colors and descriptions by name. It leaves unrelated labels
+alone. If the sync stops partway through, rerun the same command.
+
+!!! tip "Keep existing assignments when renaming a label"
+
+    Rename the label in GitHub first, then update the catalog and any forms
+    or workflows that reference the old name. Otherwise the sync creates a
+    second label.

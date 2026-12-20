@@ -20,3 +20,10 @@ Read [the Git workflow](docs/git.md) before starting a task.
   Open a [release PR](docs/releases.md) manually when a batch is ready.
 - Own the PR through merge. Watch CI, fix failures, and address review feedback.
   After confirming the merge, remove only your worktree and merged local branch.
+
+## Documentation
+
+Use [Zensical Content Authoring](https://github.com/AI-Riksarkivet/ra-mcp/blob/089ad5b4bfa9afe0af35662bd7f072120172f521/.claude/skills/zensical-authoring/SKILL.md)
+when writing pages in `docs/`. Preview both themes and run the
+[strict build](docs/git.md#documentation). Keep `docs/release-notes.md` in the
+format expected by `scripts/changelog.py`.

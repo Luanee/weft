@@ -14,7 +14,7 @@ extra_css = ["assets/weft.css"]
 logo = "assets/weft-128.png"
 favicon = "assets/weft-32.png"
 font = false
-features = ["navigation.footer"]
+features = ["navigation.footer", "content.code.copy"]
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"

@@ -1,17 +1,23 @@
+---
+description: Collect merged changes, review a release pull request, and publish one Weft tag for all four browsers.
+---
+
 # Releasing Weft
 
-Merge feature and fix PRs into `main` at your own pace. Start a release when
-the batch is ready. One release PR covers every browser.
+You choose when to release. If five pull requests merge into `main`, all five
+appear under [Latest Changes](release-notes.md#latest-changes). You can review
+them together in one release PR. Merging that PR publishes one GitHub Release
+for Chrome, Edge, Firefox, and Safari.
 
 ## After each merge
 
-The Changelog workflow (`.github/workflows/changelog.yml`) updates
-**Latest Changes** in
-[the release notes](release-notes.md) on `main`. This is the only automated
-exception to the pull request rule. It commits only that file.
+The Changelog workflow (`.github/workflows/changelog.yml`) updates only
+`docs/release-notes.md`. This is the sole exception to the PR rule on `main`.
 
-Use a PR title that reads well in release notes. The workflow groups titles by
-label in priority order, with links to the PR and author.
+Write a PR title that describes the change to a reader. For example, use
+“Keep popup settings after a Firefox update” for a settings fix. Each entry
+links to the PR and credits its author. With multiple [labels](labels.md),
+the first matching row determines the section.
 
 | Label                     | Section  |
 | ------------------------- | -------- |
@@ -21,26 +27,43 @@ label in priority order, with links to the PR and author.
 | `maintenance`, `internal` | Internal |
 | Other or missing          | Other    |
 
-The workflow reconciles merged PRs against the checked-out history. Re-running
-it picks up missing entries and corrected titles or labels. It preserves
-versioned sections and skips the release PR itself.
-
 ## When the batch is ready
 
-1. Wait for Changelog to finish. Choose **Actions → Release → Run workflow** on
-   `main` and enter a higher version such as `0.1.0` without the `v` prefix.
-2. Review the PR from `release/weft`. It changes `package.json` and moves the
-   pending entries into a dated section. If another PR lands, run Release again
-   with the same version to refresh the open PR before merging. The workflow
-   owns this branch and regenerates both files.
-3. Merge the release PR on GitHub to create the annotated tag `v0.1.0` on its
-   merge commit and publish the reviewed section as a GitHub Release. Closing
-   without merging cancels publication. If publishing fails, rerun the failed
-   job. It reuses a tag at the same commit and refuses to move an existing tag.
+1. **Prepare the release.** Wait for Changelog to finish. In GitHub, choose
+   **Actions → Release → Run workflow** on `main`. Enter a higher version,
+   such as `0.1.0`, without the `v` prefix.
+2. **Review the PR from `release/weft`.** Check that `package.json` has the
+   requested version and the release notes move the pending entries into
+   a dated section. Verify each change belongs in this release.
+3. **Merge to publish.** The workflow tags the merge commit with an annotated
+   tag such as `v0.1.0` and publishes the reviewed notes on GitHub. To cancel,
+   close the PR without merging.
 
-Build browser packages from the shared tag. Each store has its own schedule.
-For a Safari-only fix, the next tag might be `v0.1.1` while the other stores
-still distribute `v0.1.0`. Store submission is separate.
+!!! warning "Another PR merged during review"
+
+    Wait for Changelog, then run Release again with the same version to
+    refresh the open PR. Review the updated diff. The workflow regenerates
+    both files, so edits made directly on `release/weft` can be lost.
+
+## Browser packages
+
+Build each package from the shared tag. Store submission is separate.
+For a Safari-only fix, Safari can ship `v0.1.1` while the other stores
+continue distributing `v0.1.0`.
+
+## Troubleshooting
+
+??? question "A change is missing or listed in the wrong section"
+
+    Check that the PR merged into `main`. Correct its title or labels and
+    rerun Changelog. It rebuilds pending entries from merged PRs, skips
+    the release PR itself, and preserves published sections.
+
+??? question "A tag exists but the GitHub Release is missing"
+
+    Rerun the failed publish job. It reuses the tag if it points to the
+    release PR merge commit. If the tag points elsewhere, the job stops
+    without moving it.
 
 ## GitHub setup
 

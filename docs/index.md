@@ -1,5 +1,6 @@
 ---
 title: Overview
+description: Contribute to Weft, triage browser issues, and publish a release for all four browsers.
 hide:
   - toc
 ---
@@ -9,15 +10,25 @@ hide:
 
 # Developer guide
 
-Weft is an independent browser extension for Microsoft Fabric. These guides
-cover how to contribute a change and follow it through to release.
+Weft is an independent browser extension for Microsoft Fabric.
+Chrome, Edge, Firefox, and Safari share one TypeScript codebase and one release tag.
 
-## Contributing
+<div class="grid cards" markdown>
 
-- [Git workflow](git.md) — Set up a worktree, run checks, and open a pull request.
-- [GitHub labels](labels.md) — Classify issues by browser and type of change.
+-   :lucide-git-branch:{ .lg .middle } **[Git workflow](git.md)**
 
-## Releases
+    Create a worktree, run the checks, and open a pull request.
 
-- [Release process](releases.md) — Prepare and publish a shared version for all four browsers.
-- [Release notes](release-notes.md) — See unreleased changes and past versions.
+-   :lucide-tags:{ .lg .middle } **[GitHub labels](labels.md)**
+
+    Triage a browser issue or check which labels a template applies.
+
+-   :lucide-package:{ .lg .middle } **[Release process](releases.md)**
+
+    Publish a batch of merged pull requests as one release.
+
+-   :lucide-history:{ .lg .middle } **[Release notes](release-notes.md)**
+
+    Review pending changes and browse past versions.
+
+</div>

@@ -1,3 +1,7 @@
+---
+description: Start a Weft worktree, configure hooks, run checks, and clean up after your pull request merges.
+---
+
 # Git workflow
 
 ## Parallel Development & Git Worktrees (Mandatory)
@@ -18,9 +22,10 @@ The commands below assume a clone with `origin/main`, GitHub CLI access, pnpm, a
 ### 1. Start a task from the primary checkout
 
 Choose a unique, short task name. Use `feat/`, `fix/`, `docs/`, or `chore/`
-to describe the work. Run the following in one shell, substituting your task name.
+to describe the work. Replace `popup-settings` with your task name. Keep the same shell open
+through cleanup so the variables stay available.
 
-```sh
+```sh title="Primary checkout"
 repo=$(git rev-parse --show-toplevel)
 task=popup-settings
 branch="feat/$task"
@@ -42,15 +47,17 @@ under an agent identity such as Claude, `noreply@anthropic.com`, Codex, or Copil
 Never add `Co-Authored-By`, `Claude-Session`, `Generated with`, or other AI attribution
 trailers or footers to commit messages or pull requests.
 
-```sh
+```sh title="Once per clone"
 git config --local user.name "Pit Nahrstedt"
 git config --local user.email "pit.nahrstedt@outlook.de"
 git config --local core.hooksPath .githooks
+```
+
+```sh title="In each new worktree"
 uv sync --locked
 pnpm install --frozen-lockfile
 ```
 
-Run the Git configuration once per clone and install dependencies in each worktree.
 The relative hooks path lets each worktree use its own tracked Python hooks.
 The pre-commit framework runs through uv from the tracked hook.
 
@@ -66,7 +73,7 @@ Git can generate merge subjects automatically.
 
 #### Local checks
 
-```sh
+```sh title="Run before pushing"
 uv run --locked pre-commit run --all-files
 uv run --locked ty check
 uv run --locked pytest
@@ -74,29 +81,26 @@ uv run --locked pytest
 
 #### Documentation
 
-Run Zensical from the worktree root. The preview reloads as you edit files in
-`docs/`. Use the strict build to check links before opening a documentation PR.
+Run Zensical from the worktree root. It reloads the preview as you edit
+`docs/`. Check both themes using the sun or moon in the header.
 
-```sh
+```sh title="Preview the docs"
 uv run --locked --group docs zensical serve
-uv run --locked --group docs zensical build --strict
 ```
 
-### Protect main on GitHub
+Stop the preview with ++ctrl+c++ or use another terminal in the same worktree.
+Resolve any build warnings before opening a documentation PR.
 
-In **Settings → Rules → Rulesets**, create an active branch ruleset targeting
-`main`. Enable **Require a pull request before merging** and allow only the
-[dedicated changelog app](releases.md#github-setup) to bypass that rule.
-For a solo maintainer, set required approvals to zero. This also covers direct pushes from clones where local hooks are disabled.
-
-Use [one release tag](releases.md) for all browser packages.
+```sh title="Build the site in strict mode"
+uv run --locked --group docs zensical build --strict
+```
 
 ### 3. Follow the GitHub PR and CI through merge
 
 Fill in the verification steps and select the [applicable labels](labels.md#template-labels)
 before submitting the pull request.
 
-```sh
+```sh title="Task worktree"
 git push -u origin "$branch"
 gh pr create --base main --head "$branch" --template pull_request_template.md
 gh pr checks --watch
@@ -112,7 +116,7 @@ the worktree until GitHub confirms the PR has merged into `main`.
 From the task worktree, confirm that the state is `MERGED`, the base is `main`,
 the PR head matches local `HEAD`, and the worktree is clean.
 
-```sh
+```sh title="Verify the merge and local changes"
 gh pr view "$branch" --json state,baseRefName,headRefOid,mergedAt
 git rev-parse HEAD
 git status --short
@@ -120,7 +124,7 @@ git status --short
 
 Then return to the primary checkout and remove the completed task.
 
-```sh
+```sh title="Remove the merged worktree and branch"
 cd "$repo"
 git fetch origin
 git worktree remove "$worktree"
@@ -128,6 +132,17 @@ git branch -d "$branch"
 git worktree prune
 ```
 
-If removal fails, inspect the worktree for unsaved changes. If Git refuses branch
-deletion after a squash or rebase merge, verify the merged PR and any local-only
-commits before proceeding. Never force cleanup of another task.
+??? warning "What if Git refuses to remove the worktree or branch?"
+
+    Inspect the worktree for unsaved changes. If Git refuses branch deletion
+    after a squash or rebase merge, verify the merged PR and check for local-only
+    commits before proceeding. Never force cleanup of another task.
+
+## Protect main on GitHub
+
+In **Settings → Rules → Rulesets**, create an active branch ruleset targeting
+`main`. Enable **Require a pull request before merging** and allow only the
+[dedicated changelog app](releases.md#github-setup) to bypass that rule.
+For a solo maintainer, set required approvals to zero. This also covers direct pushes from clones where local hooks are disabled.
+
+Use [one release tag](releases.md) for all browser packages.
