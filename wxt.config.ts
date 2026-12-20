@@ -17,6 +17,7 @@ export default defineConfig({
         }
       : {}),
     name: "Weft",
+    permissions: ["storage"],
     description: "Weft adds development tools to Microsoft Fabric.",
   }),
 });
