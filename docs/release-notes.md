@@ -4,6 +4,7 @@
 
 ### Features
 
+- feat: remember Weft preferences across Fabric tabs (PR [#7](https://github.com/Luanee/weft/pull/7) by [@Luanee](https://github.com/Luanee))
 - feat: add the Weft switch and menu to the Fabric header (PR [#6](https://github.com/Luanee/weft/pull/6) by [@Luanee](https://github.com/Luanee))
 - feat: initialize the Weft extension with WXT and Svelte (PR [#4](https://github.com/Luanee/weft/pull/4) by [@Luanee](https://github.com/Luanee))
 
