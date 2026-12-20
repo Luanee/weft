@@ -18,5 +18,6 @@
 
 ### Internal
 
+- ci: verify and package all four browser targets (PR [#8](https://github.com/Luanee/weft/pull/8) by [@Luanee](https://github.com/Luanee))
 - refactor: isolate the launcher from browser and Fabric APIs (PR [#5](https://github.com/Luanee/weft/pull/5) by [@Luanee](https://github.com/Luanee))
 - Keep local setup scripts out of version control (PR [#2](https://github.com/Luanee/weft/pull/2) by [@Luanee](https://github.com/Luanee))
