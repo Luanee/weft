@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+identity='Pit Nahrstedt <pit.nahrstedt@outlook.de>'
+for role in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+  actual=$(git var "$role")
+  if [ "${actual% * *}" != "$identity" ]; then
+    echo "$role must be $identity. See docs/git.md." >&2
+    exit 1
+  fi
+done
+
+if grep -Eiq '^[[:space:]]*(co-authored-by|claude-session|generated (with|by)|assisted-by|ai[- ](assisted|attribution)|signed-off-by:.*(claude|codex|copilot|anthropic))|🤖|noreply@anthropic\.com' "$1"; then
+  echo "Remove attribution trailers and footers. See docs/git.md." >&2
+  exit 1
+fi

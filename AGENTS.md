@@ -1,0 +1,20 @@
+# Weft
+
+Weft targets Chrome, Edge, Firefox, and Safari with a shared TypeScript codebase.
+Keep extension entrypoints small, group behavior by feature, and isolate differences
+between browsers in manifest configuration or the affected browser integration.
+
+## Git strategy (mandatory)
+
+Read [the Git workflow](docs/git.md) before starting a task.
+
+- Fetch `origin/main` and create a unique branch and linked worktree under
+  `.worktrees/<task-name>` for every task and agent session. Do all edits, builds,
+  checks, and commits there. Keep the primary checkout clean and `.worktrees/` untracked.
+- Set both author and committer to `Pit Nahrstedt <pit.nahrstedt@outlook.de>`.
+  Enable the tracked hooks with `./scripts/install-hooks.sh` once per clone.
+  Omit AI attribution and co-author trailers from commits and PRs.
+- Run `pnpm install --frozen-lockfile` in the worktree and `pnpm check` before pushing.
+  Make small commits, push the branch, and open a GitHub PR targeting `main`.
+- Own the PR through merge. Watch CI, fix failures, and address review feedback.
+  After confirming the merge, remove only your worktree and merged local branch.

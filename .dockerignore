@@ -1,0 +1,9 @@
+.worktrees/
+.git/
+node_modules/
+.pnpm-store/
+.wxt/
+.output/
+coverage/
+.env
+.env.*
