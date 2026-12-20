@@ -1,0 +1,38 @@
+[data-md-color-scheme="default"] {
+  --weft-heading: #093c34;
+  --weft-link: #007361;
+}
+
+[data-md-color-scheme="slate"] {
+  --weft-heading: #e4fff5;
+  --weft-link: #70ebc3;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  color: var(--weft-heading);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+}
+
+.md-typeset h1 {
+  margin-bottom: 0.55em;
+}
+
+.md-typeset h2 {
+  margin-top: 1.15em;
+}
+
+.md-typeset a,
+.md-nav__link.md-nav__link--active {
+  color: var(--weft-link);
+}
+
+.md-typeset img[src*="weft-docs-"] {
+  width: 100%;
+  border-radius: 12px;
+}

@@ -72,6 +72,16 @@ uv run --locked ty check
 uv run --locked pytest
 ```
 
+#### Documentation
+
+Run Zensical from the worktree root. The preview reloads as you edit files in
+`docs/`. Use the strict build to check links before opening a documentation PR.
+
+```sh
+uv run --locked --group docs zensical serve
+uv run --locked --group docs zensical build --strict
+```
+
 ### Protect main on GitHub
 
 In **Settings → Rules → Rulesets**, create an active branch ruleset targeting

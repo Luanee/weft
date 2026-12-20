@@ -5,7 +5,8 @@ the batch is ready. One release PR covers every browser.
 
 ## After each merge
 
-[Changelog](../.github/workflows/changelog.yml) updates **Latest Changes** in
+The Changelog workflow (`.github/workflows/changelog.yml`) updates
+**Latest Changes** in
 [the release notes](release-notes.md) on `main`. This is the only automated
 exception to the pull request rule. It commits only that file.
 
@@ -51,6 +52,6 @@ still distribute `v0.1.0`. Store submission is separate.
   and the secret `CHANGELOG_APP_PRIVATE_KEY` to its private key. Only Changelog
   uses the app for the notes push. Without the app it uses the standard workflow
   token, which must be allowed to push to `main`.
-- Reserve the same-repository `release/weft` branch for the
-  [Release workflow](../.github/workflows/release.yml). Review and merge its PR
-  as a maintainer. The workflow publishes from that merge event.
+- Reserve the same-repository `release/weft` branch for the Release workflow
+  (`.github/workflows/release.yml`). Review and merge its PR as a maintainer.
+  The workflow publishes from that merge event.

@@ -1,4 +1,8 @@
-![Blue, teal, navy and orange threads weave together beside the Weft wordmark.](docs/assets/weft.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/weft-readme-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/weft-readme-light.png">
+  <img src=".github/assets/weft-readme-light.png" alt="Weft" width="100%">
+</picture>
 
 # Weft — woven into Microsoft Fabric.
 
@@ -15,4 +19,4 @@ You can use Weft with or without **Fabric Catalog**.
 
 **In development** · Chrome, Edge, Firefox, Safari
 
-[Contributor guide](docs/git.md)
+[Contributor guide](docs/git.md) · [Release notes](docs/release-notes.md)

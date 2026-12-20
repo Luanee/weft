@@ -21,22 +21,22 @@ needs a different fix or release schedule.
 
 ## Template labels
 
-GitHub applies the labels listed in each [issue form](../.github/ISSUE_TEMPLATE).
+GitHub applies the labels listed in each issue form in `.github/ISSUE_TEMPLATE/`.
 Bug reports get `bug`, feature requests get `enhancement`, documentation reports
 get `documentation`, questions get `question`, and internal work gets both
 `maintenance` and `internal`.
 
-When opening a [pull request](../.github/pull_request_template.md), check the
-change types and any browser-specific changes before submitting. The
-[label workflow](../.github/workflows/template-labels.yml) adds labels for those
-selections and for browsers selected in bug reports. It runs once at creation.
+When opening a pull request, select the change type and affected browsers in
+the pull request template (`.github/pull_request_template.md`). The workflow
+in `.github/workflows/template-labels.yml` labels new pull requests and bug
+reports based on those selections. It runs once at creation.
 Adjust labels in the GitHub sidebar after that.
 
 Sync the catalog before accepting submissions so GitHub can find every label.
 
 ## Sync the catalog
 
-Edit [the catalog](../.github/labels.json) to change label names, colors, or
+Edit `.github/labels.json` to change label names, colors, or
 descriptions. From the worktree, use an authenticated GitHub CLI account with
 permission to manage labels. Replace `OWNER/REPO` with the target repository.
 

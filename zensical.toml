@@ -1,0 +1,33 @@
+[project]
+site_name = "Weft"
+site_description = "Development guides and release notes for Weft."
+nav = [
+  { "Overview" = "index.md" },
+  { "Git workflow" = "git.md" },
+  { "GitHub labels" = "labels.md" },
+  { "Releases" = "releases.md" },
+  { "Release notes" = "release-notes.md" },
+]
+extra_css = ["assets/weft.css"]
+
+[project.theme]
+logo = "assets/weft-128.png"
+favicon = "assets/weft-32.png"
+font = false
+features = ["navigation.footer"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "white"
+accent = "teal"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "black"
+accent = "teal"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
