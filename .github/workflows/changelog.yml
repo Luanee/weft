@@ -32,7 +32,7 @@ jobs:
           ref: main
           fetch-depth: 0
           token: ${{ steps.writer.outputs.token || github.token }}
-      - name: Reconcile merged PRs and commit only release-notes.md
+      - name: Reconcile merged PRs and commit only docs/release-notes.md
         run: python3 -m scripts.changelog update
         env:
           GH_TOKEN: ${{ github.token }}

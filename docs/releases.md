@@ -6,7 +6,7 @@ the batch is ready. One release PR covers every browser.
 ## After each merge
 
 [Changelog](../.github/workflows/changelog.yml) updates **Latest Changes** in
-[release-notes.md](../release-notes.md) on `main`. This is the only automated
+[the release notes](release-notes.md) on `main`. This is the only automated
 exception to the pull request rule. It commits only that file.
 
 Use a PR title that reads well in release notes. The workflow groups titles by

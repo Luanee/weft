@@ -8,7 +8,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-NOTES = Path("release-notes.md")
+NOTES = Path("docs/release-notes.md")
 PACKAGE = Path("package.json")
 HEADER = "# Release notes\n\n## Latest Changes\n"
 PR_LINK = re.compile(r"PR \[#(\d+)\]\(")
@@ -103,7 +103,7 @@ def update(version: str | None = None) -> None:
     repository = os.environ["GITHUB_REPOSITORY"]
     original = NOTES.read_text()
     if not original.startswith(HEADER):
-        raise SystemExit("Expected the Latest Changes section in release-notes.md.")
+        raise SystemExit(f"Expected the Latest Changes section in {NOTES}.")
     pending, separator, archived = original[len(HEADER) :].partition("\n## ")
     history = separator + archived
     latest = render(merged_pulls(repository), history, repository)

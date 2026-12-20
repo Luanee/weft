@@ -43,7 +43,7 @@ jobs:
           body-path: ${{ runner.temp }}/release-body.md
           add-paths: |
             package.json
-            release-notes.md
+            docs/release-notes.md
 
   publish:
     concurrency: weft-publish-${{ github.event.pull_request.merge_commit_sha }}

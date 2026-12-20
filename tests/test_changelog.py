@@ -34,9 +34,10 @@ def test_reconcile_and_publish(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     git("config", "user.email", "pit.nahrstedt@outlook.de")
     git("init", "--bare", "origin.git")
     git("remote", "add", "origin", str(tmp_path / "origin.git"))
+    changelog.NOTES.parent.mkdir()
     changelog.NOTES.write_text(changelog.HEADER)
     changelog.PACKAGE.write_text('{"name": "weft"}')
-    git("add", "release-notes.md", "package.json")
+    git("add", str(changelog.NOTES), "package.json")
     git("commit", "-m", "chore: initialize")
     pulls = []
     for number, label in enumerate(["bug", "enhancement", "documentation", "internal", "ui"], 1):
@@ -77,7 +78,7 @@ def test_reconcile_and_publish(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         first = git("rev-parse", "HEAD")
         changelog.update()
         assert git("rev-parse", "HEAD") == first
-        assert git("diff", "--name-only", "HEAD^", "HEAD") == "release-notes.md"
+        assert git("diff", "--name-only", "HEAD^", "HEAD") == "docs/release-notes.md"
         last = pulls.pop(4)
         with pytest.raises(SystemExit, match="Missing merged PRs"):
             changelog.update()
