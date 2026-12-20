@@ -7,50 +7,18 @@ on:
     types: [opened]
 
 permissions:
+  contents: read
   issues: write
 
 jobs:
   label:
     runs-on: ubuntu-latest
     steps:
-      # Read event metadata only. Never check out a contributor's branch here.
-      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      # Use only the trusted base commit, including for pull requests from forks.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          script: |
-            const { issue, pull_request: pr } = context.payload;
-            const body = (issue ?? pr).body ?? "";
-            const labels = new Set();
-            const kinds = new Map([
-              ["Bug fix", "bug"],
-              ["Feature or improvement", "enhancement"],
-              ["Documentation", "documentation"],
-              ["Maintenance", "maintenance"],
-              ["Internal tooling", "internal"],
-            ]);
-            const browsers = ["Chrome", "Edge", "Firefox", "Safari"];
-
-            function addBrowser(name) {
-              if (browsers.includes(name)) labels.add("browser: " + name.toLowerCase());
-            }
-
-            // Issue forms render a multi-select as one comma-separated line.
-            if (issue) {
-              const selection = body.match(/^### Affected browsers[ \t]*\r?\n\s*([^\r\n]+)/m);
-              for (const name of selection?.[1].split(",") ?? []) addBrowser(name.trim());
-            } else {
-              let section;
-              for (const line of body.split(/\r?\n/)) {
-                if (line.startsWith("#")) section = line.trim();
-                const choice = line.match(/^- \[[xX]\] (.+)$/)?.[1].trim();
-                if (section === "## Change type" && kinds.has(choice)) labels.add(kinds.get(choice));
-                if (section === "## Affected browsers") addBrowser(choice);
-              }
-            }
-
-            if (labels.size) {
-              await github.rest.issues.addLabels({
-                ...context.repo,
-                issue_number: context.issue.number,
-                labels: [...labels],
-              });
-            }
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 scripts/template_labels.py
+        env:
+          GH_TOKEN: ${{ github.token }}

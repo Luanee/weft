@@ -13,7 +13,7 @@ for worktree management. **Never** track or commit anything under `.worktrees/`.
 Keep it excluded in both `.gitignore` and `.dockerignore`.
 
 Every agent owns the full lifecycle from worktree creation through PR merge and cleanup.
-The commands below assume a clone with `origin/main`, GitHub CLI access, and pnpm.
+The commands below assume a clone with `origin/main`, GitHub CLI access, pnpm, and uv.
 
 ### 1. Start a task from the primary checkout
 
@@ -45,24 +45,41 @@ trailers or footers to commit messages or pull requests.
 ```sh
 git config --local user.name "Pit Nahrstedt"
 git config --local user.email "pit.nahrstedt@outlook.de"
-./scripts/install-hooks.sh
+git config --local core.hooksPath .githooks
+uv sync --locked
 pnpm install --frozen-lockfile
 ```
 
-Run the configuration and hook installer once per clone. PowerShell users can run
-`./scripts/install-hooks.ps1`. The relative `core.hooksPath` lets every worktree use
-its own tracked hooks. Install dependencies separately in each worktree.
+Run the Git configuration once per clone and install dependencies in each worktree.
+The relative hooks path lets each worktree use its own tracked Python hooks.
+The pre-commit framework runs through uv from the tracked hook.
 
-**Hooks enforce the cheap rules**
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+for ordinary commits. Examples include `fix(lineage): show missing references`,
+`feat: compare workspace items` and `feat(storage)!: change the cache format`.
+Git can generate merge subjects automatically.
 
-- `.githooks/pre-commit` checks the worktree location, rejects tracked worktree
-  contents, checks staged whitespace, and runs Biome on staged TypeScript,
-  JavaScript, JSON, JSONC, and CSS. It reads the index so partial commits work.
-- `.githooks/commit-msg` verifies the author and committer and rejects common
-  attribution trailers and footers. Review the PR title and body separately.
+- `.githooks/pre-commit` blocks direct commits to `main` and checks worktree
+  location, tracked worktree files, and staged whitespace. The pre-commit
+  framework runs Ruff and Biome on staged files, preserving unstaged edits.
+- `.githooks/commit-msg` checks the author, committer, subject and attribution.
 
-Do all editing, builds, and verification inside the worktree. Run `pnpm check`,
-stage specific files, review `git diff --cached`, and make small, focused commits.
+#### Local checks
+
+```sh
+uv run --locked pre-commit run --all-files
+uv run --locked ty check
+uv run --locked pytest
+```
+
+### Protect main on GitHub
+
+In **Settings → Rules → Rulesets**, create an active branch ruleset targeting
+`main`. Enable **Require a pull request before merging** and leave the bypass
+list empty. For a solo maintainer, set required approvals to zero. This also
+covers direct pushes from clones where local hooks are disabled.
+
+Use [one release tag](releases.md) for all browser packages.
 
 ### 3. Follow the GitHub PR and CI through merge
 

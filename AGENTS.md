@@ -12,9 +12,10 @@ Read [the Git workflow](docs/git.md) before starting a task.
   `.worktrees/<task-name>` for every task and agent session. Do all edits, builds,
   checks, and commits there. Keep the primary checkout clean and `.worktrees/` untracked.
 - Set both author and committer to `Pit Nahrstedt <pit.nahrstedt@outlook.de>`.
-  Enable the tracked hooks with `./scripts/install-hooks.sh` once per clone.
+  Enable the tracked hooks with `git config --local core.hooksPath .githooks` once per clone.
   Omit AI attribution and co-author trailers from commits and PRs.
-- Run `pnpm install --frozen-lockfile` in the worktree and `pnpm check` before pushing.
-  Make small commits, push the branch, and open a GitHub PR targeting `main`.
+- Use Python and uv for repository scripts. Run the [local checks](docs/git.md#local-checks).
+  Use Conventional Commits and open a GitHub PR targeting `main`.
+  Release from `main` with [one version tag](docs/releases.md) across browsers.
 - Own the PR through merge. Watch CI, fix failures, and address review feedback.
   After confirming the merge, remove only your worktree and merged local branch.

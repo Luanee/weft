@@ -41,7 +41,8 @@ descriptions. From the worktree, use an authenticated GitHub CLI account with
 permission to manage labels. Replace `OWNER/REPO` with the target repository.
 
 ```sh
-pnpm labels:sync OWNER/REPO
+uv run --locked scripts/sync_labels.py OWNER/REPO --dry-run
+uv run --locked scripts/sync_labels.py OWNER/REPO
 ```
 
 The command creates missing labels and updates the color and description of

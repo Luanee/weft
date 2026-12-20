@@ -1,0 +1,25 @@
+[project]
+name = "weft-tools"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = ["rich>=14", "typer>=0.20"]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.3",
+    "pytest>=9",
+    "pytest-sugar>=1",
+    "ruff>=0.14",
+    "ty>=0.0.1",
+]
+
+[tool.ruff]
+line-length = 100
+extend-include = [".githooks/*"]
+
+[tool.ruff.lint]
+extend-select = ["I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

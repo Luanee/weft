@@ -1,31 +1,25 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/usr/bin/env python3
+"""Check repository policy before pre-commit runs the staged-file tools."""
 
-common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
-root=$(dirname "$common_dir")
-case "$(git rev-parse --show-toplevel)" in
-  "$root"/.worktrees/*) ;;
-  *)
-    echo "Commit from a linked worktree under .worktrees/. See docs/git.md." >&2
-    exit 1
-    ;;
-esac
+import subprocess
+import sys
+from pathlib import Path
 
-git diff --cached --check
-if git ls-files --error-unmatch -- .worktrees >/dev/null 2>&1; then
-  echo "Files under .worktrees/ must stay untracked." >&2
-  exit 1
-fi
 
-# Read from the index so partially staged files keep their unstaged edits.
-snapshot=$(mktemp -d .staged.XXXXXXXX)
-trap 'rm -rf -- "$snapshot"' EXIT
-git diff --cached --name-only --diff-filter=ACMR -z -- \
-  '*.ts' '*.tsx' '*.mts' '*.cts' '*.js' '*.jsx' '*.mjs' '*.cjs' \
-  '*.json' '*.jsonc' '*.css' |
-  git checkout-index --prefix="$snapshot/" -z --stdin
+def git(*args: str) -> str:
+    return subprocess.check_output(["git", *args], text=True).strip()
 
-if [[ -n $(ls -A "$snapshot") ]]; then
-  git checkout-index --prefix="$snapshot/" -f -- biome.json .gitignore
-  (cd "$snapshot" && ../node_modules/.bin/biome check .)
-fi
+
+merging = Path(git("rev-parse", "--git-path", "MERGE_HEAD")).exists()
+if not merging:
+    if git("branch", "--show-current") == "main":
+        sys.exit("Direct commits to main are blocked. Merge a feature branch instead.")
+    root = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")).parent
+    if root / ".worktrees" not in Path.cwd().parents:
+        sys.exit("Commit from a linked worktree under .worktrees/. See docs/git.md.")
+
+if git("ls-files", "--", ".worktrees"):
+    sys.exit("Files under .worktrees/ must stay untracked.")
+if subprocess.call(["git", "diff", "--cached", "--check"]):
+    sys.exit(1)
+sys.exit(subprocess.call(["uv", "run", "--locked", "pre-commit", "run"]))

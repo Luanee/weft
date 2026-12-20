@@ -1,16 +1,35 @@
-#!/bin/sh
-set -eu
+#!/usr/bin/env python3
+"""Enforce commit identity and Conventional Commit subjects."""
 
-identity='Pit Nahrstedt <pit.nahrstedt@outlook.de>'
-for role in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
-  actual=$(git var "$role")
-  if [ "${actual% * *}" != "$identity" ]; then
-    echo "$role must be $identity. See docs/git.md." >&2
-    exit 1
-  fi
-done
+import re
+import subprocess
+import sys
+from pathlib import Path
 
-if grep -Eiq '^[[:space:]]*(co-authored-by|claude-session|generated (with|by)|assisted-by|ai[- ](assisted|attribution)|signed-off-by:.*(claude|codex|copilot|anthropic))|🤖|noreply@anthropic\.com' "$1"; then
-  echo "Remove attribution trailers and footers. See docs/git.md." >&2
-  exit 1
-fi
+IDENTITY = "Pit Nahrstedt <pit.nahrstedt@outlook.de>"
+ATTRIBUTION = re.compile(
+    r"^\s*(co-authored-by|claude-session|generated (with|by)|assisted-by|ai[- ](assisted|attribution)"
+    r"|signed-off-by:.*(claude|codex|copilot|anthropic))|\U0001f916|noreply@anthropic\.com",
+    re.IGNORECASE | re.MULTILINE,
+)
+SUBJECT = re.compile(r"[a-z][a-z0-9-]*(?:\([^()\r\n]+\))?!?: \S.*")
+
+for role in ("GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"):
+    identity = subprocess.check_output(["git", "var", role], encoding="utf-8").rsplit(" ", 2)[0]
+    if identity != IDENTITY:
+        sys.exit(f"{role} must be {IDENTITY}. See docs/git.md.")
+
+path = Path(sys.argv[1])
+message = path.read_text(encoding="utf-8")
+if ATTRIBUTION.search(message):
+    sys.exit("Remove attribution trailers and footers. See docs/git.md.")
+
+# Git supplies MERGE_MSG for automatic merges and MERGE_HEAD for conflict resolutions.
+merge_head = subprocess.check_output(["git", "rev-parse", "--git-path", "MERGE_HEAD"], text=True)
+subject = message.partition("\n")[0]
+if (
+    path.name != "MERGE_MSG"
+    and not Path(merge_head.strip()).exists()
+    and not SUBJECT.fullmatch(subject)
+):
+    sys.exit("Use a Conventional Commit subject, e.g. fix(lineage): show missing references")
