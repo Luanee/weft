@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Header fixture</title>
+  <style>
+    body { font: 14px system-ui; margin:0; color:#232728; background:#f6f7f8; }
+    header { display:flex; align-items:center; background:white; padding:0 12px; height:48px; border-bottom:1px solid #ddd; overflow:hidden; }
+    header strong { margin-right:auto; }
+    button { border:0; padding:10px; background:transparent; color:inherit; }
+    @media(prefers-color-scheme:dark) {
+      body {background:#151718; color:white;}
+      header {background:#242729; border-color:#333;}
+    }
+  </style>
+</head>
+<body>
+  <main><header><button type="button" aria-label="Settings">Report</button></header></main>
+  <template>
+    <header id="global">
+      <strong>Microsoft Fabric</strong>
+      <button type="button" aria-label="Settings">Settings</button>
+      <button type="button" aria-label="Help">Help</button>
+    </header>
+  </template>
+</body>
+</html>

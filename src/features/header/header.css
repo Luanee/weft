@@ -1,0 +1,125 @@
+:host {
+  all: initial;
+  display: inline-flex;
+  align-self: center;
+  font:
+    14px / 1.45 "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: inherit;
+  color-scheme: light dark;
+}
+.control,
+button,
+label {
+  display: flex;
+  align-items: center;
+}
+.control {
+  margin-inline: 4px;
+}
+button {
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  padding: 0 9px;
+  min-height: 32px;
+  gap: 8px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.name {
+  font-weight: 600;
+}
+.track {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 18px;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  padding: 3px;
+}
+.track::before {
+  content: "";
+  background: currentColor;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+[aria-checked="true"] .track {
+  border-color: #007868;
+  background: #007868;
+  color: white;
+  justify-content: flex-end;
+  box-shadow: 0 0 0 1px #ffffff80;
+}
+.arrow {
+  padding-inline: 5px;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  background: Canvas;
+  color: CanvasText;
+  width: min(226px, calc(100vw - 32px));
+  border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
+  border-radius: 9px;
+  box-shadow:
+    0 6px 22px #0002,
+    0 1px 4px #0002;
+  font: inherit;
+  white-space: normal;
+}
+[popover] button {
+  width: 100%;
+}
+.back {
+  font-weight: 600;
+}
+label,
+p,
+a {
+  margin: 10px;
+  gap: 6px;
+}
+input {
+  accent-color: #007868;
+}
+a {
+  display: block;
+  color: light-dark(#006457, #68dfc8);
+}
+@media (max-width: 640px) {
+  .name {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .track {
+    forced-color-adjust: none;
+    color: ButtonText;
+  }
+  [aria-checked="true"] .track {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
