@@ -8,6 +8,8 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from scripts.package_extension import archives
+
 NOTES = Path("docs/release-notes.md")
 PACKAGE = Path("package.json")
 HEADER = "# Release notes\n\n## Latest Changes\n"
@@ -139,6 +141,9 @@ def publish() -> None:
     heading, _, body = section.partition("\n")
     if not heading.startswith(f"{version} (") or not body.strip():
         raise SystemExit("The latest release notes do not match the package version.")
+    assets = list(archives(version).values())
+    if not all(path.is_file() for path in assets):
+        raise SystemExit("Missing browser packages for this version.")
     if git("tag", "--list", tag):
         if git("rev-parse", f"refs/tags/{tag}^{{commit}}") != commit:
             raise SystemExit(f"{tag} already points to another commit.")
@@ -154,6 +159,7 @@ def publish() -> None:
             "release",
             "create",
             tag,
+            *map(str, assets),
             "--verify-tag",
             "--title",
             f"Weft {tag}",
