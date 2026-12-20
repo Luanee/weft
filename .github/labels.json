@@ -1,0 +1,97 @@
+[
+  {
+    "name": "browser: chrome",
+    "color": "B6DCFF",
+    "description": "Affects Google Chrome."
+  },
+  {
+    "name": "browser: edge",
+    "color": "B6DCFF",
+    "description": "Affects Microsoft Edge."
+  },
+  {
+    "name": "browser: firefox",
+    "color": "B6DCFF",
+    "description": "Affects Mozilla Firefox."
+  },
+  {
+    "name": "browser: safari",
+    "color": "B6DCFF",
+    "description": "Affects Apple Safari."
+  },
+  {
+    "name": "bug",
+    "color": "D73A4A",
+    "description": "Existing behavior is broken or incorrect."
+  },
+  {
+    "name": "enhancement",
+    "color": "A2EEEF",
+    "description": "New functionality or an improvement to existing behavior."
+  },
+  {
+    "name": "maintenance",
+    "color": "CFD3D7",
+    "description": "Upkeep such as refactoring, dependency updates, and test coverage."
+  },
+  {
+    "name": "question",
+    "color": "D876E3",
+    "description": "A question about expected behavior, usage, or design."
+  },
+  {
+    "name": "documentation",
+    "color": "0075CA",
+    "description": "Guides, examples, setup instructions, and reference material."
+  },
+  {
+    "name": "internal",
+    "color": "D4C5F9",
+    "description": "Developer tooling, build scripts, test infrastructure, and CI."
+  },
+  {
+    "name": "ui",
+    "color": "D4C5F9",
+    "description": "Popup, options page, and other extension interfaces."
+  },
+  {
+    "name": "content scripts",
+    "color": "D4C5F9",
+    "description": "Code that interacts with web pages."
+  },
+  {
+    "name": "background",
+    "color": "D4C5F9",
+    "description": "Background events, worker lifecycle, and message handling."
+  },
+  {
+    "name": "storage",
+    "color": "D4C5F9",
+    "description": "Saved settings, sync, and data migrations."
+  },
+  {
+    "name": "permissions",
+    "color": "D4C5F9",
+    "description": "Manifest permissions, site access, and consent prompts."
+  },
+  {
+    "name": "release",
+    "color": "D4C5F9",
+    "description": "Versioning, packaging, signing, and browser store submissions."
+  },
+  {
+    "name": "regression",
+    "color": "B60205",
+    "description": "Behavior that worked in an earlier version has broken."
+  },
+  {
+    "name": "needs info",
+    "color": "FBCA04",
+    "description": "Waiting for specific details such as steps to reproduce or browser version."
+  },
+  {
+    "name": "blocked",
+    "color": "E99695",
+    "description": "Progress depends on another issue, decision, or external change."
+  }
+]

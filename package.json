@@ -4,7 +4,8 @@
   "packageManager": "pnpm@10.20.0",
   "scripts": {
     "check": "biome check .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "labels:sync": "node scripts/sync-labels.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11"
