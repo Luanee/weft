@@ -1,0 +1,24 @@
+name: Suggest a feature
+description: Describe a task in Microsoft Fabric that Weft could make easier.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Where in Fabric do you lose time or risk making a mistake?
+      placeholder: Before renaming a column, I open each report to see which visuals use it.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like?
+      placeholder: I could select a column and see the reports and visuals that depend on it.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else we should consider?
+      description: Include any workarounds, browser constraints, or Fabric Catalog requirements.

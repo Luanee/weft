@@ -1,0 +1,16 @@
+name: Ask a question
+description: Get help using Weft in Microsoft Fabric.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+      placeholder: Can I trace a column across workspaces without connecting Fabric Catalog?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What have you tried?
+      description: Mention your browser and the Fabric item involved. Use sample names and remove private data.

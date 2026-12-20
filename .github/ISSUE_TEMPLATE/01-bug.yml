@@ -1,0 +1,45 @@
+name: Report a bug
+description: Show us where Weft behaved differently than you expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use sample data and hide workspace URLs, tenant IDs, and sensitive values in screenshots.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include what you expected to see instead.
+      placeholder: After switching from Test to Production, the environment indicator still showed Test.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      placeholder: |
+        1. Open a notebook in a test workspace.
+        2. Switch to the production workspace in the same tab.
+        3. Check the environment indicator.
+    validations:
+      required: true
+  - type: dropdown
+    id: browsers
+    attributes:
+      label: Affected browsers
+      description: Select each browser where you saw the problem.
+      multiple: true
+      options: [Chrome, Edge, Firefox, Safari]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Weft and browser versions
+      description: If this worked before, include the last working version.
+  - type: dropdown
+    id: catalog
+    attributes:
+      label: Was Fabric Catalog connected?
+      options: ["Yes", "No", "Not sure"]

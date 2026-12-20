@@ -66,9 +66,12 @@ stage specific files, review `git diff --cached`, and make small, focused commit
 
 ### 3. Follow the GitHub PR and CI through merge
 
+Fill in the verification steps and select the [applicable labels](labels.md#template-labels)
+before submitting the pull request.
+
 ```sh
 git push -u origin "$branch"
-gh pr create --base main --head "$branch" --fill
+gh pr create --base main --head "$branch" --template pull_request_template.md
 gh pr checks --watch
 gh pr view --comments
 ```

@@ -1,0 +1,22 @@
+name: Improve the documentation
+description: Flag an incorrect step, a missing example, or a gap in a guide.
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page or topic?
+      placeholder: README, installation guide, or a link to the relevant section
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Where did you get stuck?
+      description: Tell us what you wanted to learn and what was missing or misleading.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording or example

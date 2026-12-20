@@ -19,6 +19,21 @@ needs a different fix or release schedule.
 | Update Biome in CI                                           | `maintenance`, `internal`                                             |
 | Add keyboard navigation to the options page                  | `enhancement`, `ui`                                                   |
 
+## Template labels
+
+GitHub applies the labels listed in each [issue form](../.github/ISSUE_TEMPLATE).
+Bug reports get `bug`, feature requests get `enhancement`, documentation reports
+get `documentation`, questions get `question`, and internal work gets both
+`maintenance` and `internal`.
+
+When opening a [pull request](../.github/pull_request_template.md), check the
+change types and any browser-specific changes before submitting. The
+[label workflow](../.github/workflows/template-labels.yml) adds labels for those
+selections and for browsers selected in bug reports. It runs once at creation.
+Adjust labels in the GitHub sidebar after that.
+
+Sync the catalog before accepting submissions so GitHub can find every label.
+
 ## Sync the catalog
 
 Edit [the catalog](../.github/labels.json) to change label names, colors, or

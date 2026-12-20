@@ -1,0 +1,23 @@
+name: Plan internal work
+description: Propose a change to development tools, tests, builds, or CI.
+labels: [maintenance, internal]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What needs attention?
+      placeholder: The build checks only one browser manifest, so Firefox packaging errors reach release day.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How will we know it works?
+      description: Give a command, test, or observable result a reviewer can verify.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and dependencies
+      description: Mention affected scripts, workflows, or related issues.
