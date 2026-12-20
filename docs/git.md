@@ -97,6 +97,23 @@ uv run --locked --group docs zensical build --strict
 
 ### 3. Follow the GitHub PR and CI through merge
 
+#### PR titles
+
+The changelog uses your PR title as the release note. Describe what changed
+in one short phrase. Start with a verb such as **Add**, **Fix** or **Keep**.
+Keep the title in plain text without emoji.
+
+Use Conventional Commits for Git commits only. Remove any type or scope prefix
+from the PR title, including when GitHub fills it in for you.
+
+| Commit message | PR title |
+| --- | --- |
+| `feat(header): add activation switch` | Add a Weft switch to the Fabric header |
+| `fix(storage): persist preferences` | Keep Weft settings after a browser restart |
+| `docs: explain temporary installation` | Explain how to try Weft in Firefox |
+
+#### Open the PR
+
 Fill in the verification steps and select the [applicable labels](labels.md#template-labels)
 before submitting the pull request.
 

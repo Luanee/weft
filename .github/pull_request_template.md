@@ -1,3 +1,6 @@
+<!-- Write the title as a release note, e.g. “Add a Weft switch to the Fabric header”.
+     Omit emoji and commit prefixes such as feat:, fix(scope): or docs: before submitting. -->
+
 ## What changes?
 
 <!-- Describe the problem and the result. Link the issue with "Closes #123" when applicable. -->
