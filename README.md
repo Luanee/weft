@@ -19,4 +19,4 @@ You can use Weft with or without **Fabric Catalog**.
 
 **In development** · Chrome, Edge, Firefox, Safari
 
-[Contributor guide](docs/git.md) · [Release notes](docs/release-notes.md)
+[Contributor guide](docs/git.md) · [Release notes](docs/release-notes.md) · [MIT license](LICENSE)
