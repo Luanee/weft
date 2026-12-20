@@ -13,6 +13,8 @@ hide:
 Weft is an independent browser extension for Microsoft Fabric.
 Chrome, Edge, Firefox, and Safari share one TypeScript codebase and one release tag.
 
+[Install a development build](installation.md) and try the Weft switch in the Fabric header.
+
 <div class="grid cards" markdown>
 
 -   :lucide-git-branch:{ .lg .middle } **[Git workflow](git.md)**

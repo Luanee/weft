@@ -6,14 +6,16 @@
 
 # Weft — woven into Microsoft Fabric.
 
-When a pipeline fails, which reports are affected? Weft is an independent browser extension that shows you the impact right in your Fabric workspace.
+Weft is an independent browser extension for Microsoft Fabric. [Try the header switch](docs/installation.md) to turn Weft on or off without leaving your workspace.
+
+**Planned tools**
 
 - **Develop** · Jump between items, format notebooks, and mask sensitive values.
 - **Trace lineage** · Follow a column back to its source and look up its business definition.
 - **Check quality** · Profile columns, validate values, and check data freshness.
 - **Deploy** · Confirm the environment, compare items, and validate references.
 
-You can use Weft with or without **Fabric Catalog**.
+**Fabric Catalog** integration will be optional.
 
 ---
 

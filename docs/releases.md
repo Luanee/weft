@@ -47,9 +47,13 @@ the first matching row determines the section.
 
 ## Browser packages
 
-Build each package from the shared tag. Store submission is separate.
-For a Safari-only fix, Safari can ship `v0.1.1` while the other stores
-continue distributing `v0.1.0`.
+The Quality workflow builds and validates Chrome, Edge, Firefox and Safari ZIPs
+on each PR. When you merge the release PR, it runs again on that merge commit.
+Only after those checks pass does Release tag the commit and attach all four
+archives to one GitHub Release. If a package is missing, publication stops.
+
+[Load an unsigned build](installation.md) to test it locally. Store submission
+is separate. Safari distribution also requires Apple packaging and signing.
 
 ## Troubleshooting
 
