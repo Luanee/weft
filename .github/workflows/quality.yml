@@ -1,0 +1,46 @@
+name: Quality
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+    inputs:
+      commit:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --locked --group docs
+      - run: pnpm check
+      - run: pnpm typecheck
+      - run: uv run --locked ruff check
+      - run: uv run --locked ruff format --check
+      - run: uv run --locked ty check
+      - run: uv run --locked pytest
+      - run: uv run --locked --group docs zensical build --strict
+      - run: uv run --locked python -m scripts.package_extension
+      - run: uv run --locked playwright install --with-deps --no-shell chromium
+      - run: uv run --locked pytest tests/e2e/header.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weft-packages
+          path: .output/packages/*.zip
+          if-no-files-found: error
+          retention-days: 7

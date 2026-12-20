@@ -66,6 +66,7 @@ def test_reconcile_and_publish(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         if tag == "v0.1.0" and not (tmp_path / "retried").exists():
             (tmp_path / "retried").touch()
             raise subprocess.CalledProcessError(1, args)
+        assert set(args[4:8]) == {str(path) for path in changelog.archives(tag[1:]).values()}
         releases[tag] = kwargs["input"]
         return subprocess.CompletedProcess(args, 0)
 
@@ -99,6 +100,11 @@ def test_reconcile_and_publish(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             sha = git("rev-parse", "HEAD")
             event = {"pull_request": {"merge_commit_sha": sha}}
             (tmp_path / "event.json").write_text(json.dumps(event))
+            with pytest.raises(SystemExit, match="Missing browser packages"):
+                changelog.publish()
+            for asset in changelog.archives(version).values():
+                asset.parent.mkdir(parents=True, exist_ok=True)
+                asset.touch()
             if version == "0.1.0":
                 with pytest.raises(subprocess.CalledProcessError):
                     changelog.publish()
