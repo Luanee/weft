@@ -1,8 +1,8 @@
 <script lang="ts">
 import { tick } from "svelte";
 
-let enabled = $state(false);
-let showName = $state(true);
+import { enabled, showName, unavailable } from "../settings/preferences";
+
 let view = $state<"menu" | "settings" | "help">("menu");
 let trigger = $state<HTMLButtonElement>();
 let panel = $state<HTMLDivElement>();
@@ -43,14 +43,15 @@ function onToggle() {
     type="button"
     role="switch"
     aria-label="Weft"
-    aria-checked={enabled}
-    title={enabled ? "Turn off Weft" : "Turn on Weft"}
-    onclick={() => { enabled = !enabled; }}
+    aria-checked={$enabled}
+    title={$enabled ? "Turn off Weft" : "Turn on Weft"}
+    onclick={() => enabled.set(!$enabled)}
   >
-    {#if showName}<span class="name">Weft</span>{/if}
+    {#if $showName}<span class="name">Weft</span>{/if}
     <span class="track"></span>
   </button>
-  {#if enabled}
+  {#if $unavailable}<span role="alert">Settings unavailable</span>{/if}
+  {#if $enabled}
     <button type="button" class="arrow" aria-label="Weft menu" title="Weft menu"
       bind:this={trigger} popovertarget="weft-panel">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -70,9 +71,14 @@ function onToggle() {
           <span aria-hidden="true">←</span> Weft menu
         </button>
         {#if view === "settings"}
-          <label><input type="checkbox" bind:checked={showName} /> Show Weft name</label>
+          <label><input type="checkbox" checked={$showName}
+            onchange={async (event) => {
+              const input = event.currentTarget;
+              await showName.set(input.checked);
+              input.checked = $showName;
+            }} /> Show Weft name</label>
         {:else}
-          <p>Use the switch in the Fabric header to turn Weft on or off. Turn it on to show this menu.</p>
+          <p>Use the switch in the Fabric header to turn Weft on or off. Your choice applies to Fabric tabs in this browser profile.</p>
           <a href="https://github.com/Luanee/weft/issues/new/choose" rel="noopener noreferrer" target="_blank">Report an issue ↗</a>
         {/if}
       {/if}
