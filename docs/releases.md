@@ -14,9 +14,8 @@ for Chrome, Edge, Firefox, and Safari.
 The Changelog workflow (`.github/workflows/changelog.yml`) updates only
 `docs/release-notes.md`. This is the sole exception to the PR rule on `main`.
 
-Write a PR title that describes the change to a reader. For example, use
-“Keep popup settings after a Firefox update” for a settings fix. Each entry
-links to the PR and credits its author. With multiple [labels](labels.md),
+The [PR title](git.md#pr-titles) becomes the release note. Each entry links
+to the PR and credits its author. With multiple [labels](labels.md),
 the first matching row determines the section.
 
 | Label                     | Section  |
