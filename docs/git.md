@@ -75,9 +75,9 @@ uv run --locked pytest
 ### Protect main on GitHub
 
 In **Settings → Rules → Rulesets**, create an active branch ruleset targeting
-`main`. Enable **Require a pull request before merging** and leave the bypass
-list empty. For a solo maintainer, set required approvals to zero. This also
-covers direct pushes from clones where local hooks are disabled.
+`main`. Enable **Require a pull request before merging** and allow only the
+[dedicated changelog app](releases.md#github-setup) to bypass that rule.
+For a solo maintainer, set required approvals to zero. This also covers direct pushes from clones where local hooks are disabled.
 
 Use [one release tag](releases.md) for all browser packages.
 

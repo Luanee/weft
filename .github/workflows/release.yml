@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version (for example 0.1.0)
+        required: true
+        type: string
+  pull_request_target:
+    branches: [main]
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  prepare:
+    concurrency: weft-release-pr
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare the version and release notes
+        run: python3 -m scripts.changelog prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
+        with:
+          base: main
+          branch: release/weft
+          title: "Release Weft v${{ inputs.version }}"
+          commit-message: "chore(release): prepare v${{ inputs.version }}"
+          author: Pit Nahrstedt <pit.nahrstedt@outlook.de>
+          committer: Pit Nahrstedt <pit.nahrstedt@outlook.de>
+          body-path: ${{ runner.temp }}/release-body.md
+          add-paths: |
+            package.json
+            release-notes.md
+
+  publish:
+    concurrency: weft-publish-${{ github.event.pull_request.merge_commit_sha }}
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      github.event.pull_request.merged &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'release/weft'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0
+      - name: Tag the merged commit and publish its reviewed notes
+        run: python3 -m scripts.changelog publish
+        env:
+          GH_TOKEN: ${{ github.token }}

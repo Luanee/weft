@@ -16,6 +16,7 @@ Read [the Git workflow](docs/git.md) before starting a task.
   Omit AI attribution and co-author trailers from commits and PRs.
 - Use Python and uv for repository scripts. Run the [local checks](docs/git.md#local-checks).
   Use Conventional Commits and open a GitHub PR targeting `main`.
-  Release from `main` with [one version tag](docs/releases.md) across browsers.
+  Only the Changelog workflow may update `release-notes.md` directly on `main`.
+  Open a [release PR](docs/releases.md) manually when a batch is ready.
 - Own the PR through merge. Watch CI, fix failures, and address review feedback.
   After confirming the merge, remove only your worktree and merged local branch.
