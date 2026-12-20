@@ -16,4 +16,5 @@
 
 ### Internal
 
+- refactor: isolate the launcher from browser and Fabric APIs (PR [#5](https://github.com/Luanee/weft/pull/5) by [@Luanee](https://github.com/Luanee))
 - Keep local setup scripts out of version control (PR [#2](https://github.com/Luanee/weft/pull/2) by [@Luanee](https://github.com/Luanee))
