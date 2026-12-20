@@ -1,4 +1,9 @@
 import { mount } from "svelte";
-import App from "./App.svelte";
+import Launcher from "../../features/launcher/Launcher.svelte";
+import { fabricHome } from "../../integrations/fabric/site";
+import { extensionInfo } from "../../platform/extension";
 
-mount(App, { target: document.body });
+mount(Launcher, {
+  target: document.body,
+  props: { ...extensionInfo(), home: fabricHome },
+});
