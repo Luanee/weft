@@ -14,6 +14,7 @@
 
 ### Docs
 
+- docs: explain how to install and test Weft in each browser (PR [#9](https://github.com/Luanee/weft/pull/9) by [@Luanee](https://github.com/Luanee))
 - Add the MIT license and name the Weft code owner (PR [#1](https://github.com/Luanee/weft/pull/1) by [@Luanee](https://github.com/Luanee))
 
 ### Internal
