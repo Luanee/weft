@@ -2,6 +2,10 @@
 
 ## Latest Changes
 
+### Features
+
+- feat: initialize the Weft extension with WXT and Svelte (PR [#4](https://github.com/Luanee/weft/pull/4) by [@Luanee](https://github.com/Luanee))
+
 ### Fixes
 
 - Fix automatic labeling for pull requests (PR [#3](https://github.com/Luanee/weft/pull/3) by [@Luanee](https://github.com/Luanee))
